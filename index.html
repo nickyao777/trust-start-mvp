@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TOPGUN Day 1｜信任起点画像</title>
+  <meta name="description" content="TOPGUN Day 1 练习：信任起点画像。完成后获得信任分布图、1条优先调整建议与7天行动。">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <header class="top">
+    <div class="brand">TOPGUN · Day 1</div>
+    <h1>信任起点画像</h1>
+    <p class="sub">预计用时 6–8 分钟。完成后你会得到：信任分布图 + 1 条优先调整建议 + 7 天游标行动。</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 01｜开始页 -->
+    <section id="intro" class="card">
+      <h2>开始前</h2>
+      <p>这不是测评。请选择更接近你平时真实做法的一项。</p>
+
+      <label class="label" for="sceneSelect">你的典型首次接触场景</label>
+      <select id="sceneSelect" aria-label="首次接触场景选择">
+        <option value="体验课">体验课</option>
+        <option value="新会员首次私教">新会员首次私教</option>
+        <option value="老会员转私教">老会员转私教</option>
+        <option value="多种情况都有">多种情况都有</option>
+      </select>
+
+      <div class="actions">
+        <button id="startBtn" class="btn primary">开始练习</button>
+      </div>
+    </section>
+
+    <!-- 02｜问卷页 -->
+    <section id="quiz" class="card hidden" aria-live="polite">
+      <div class="progress" aria-label="完成进度">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="quiz-head">
+        <div id="groupTitle" class="group-title"></div>
+        <div id="qIndex" class="q-index"></div>
+      </div>
+
+      <div id="questionBox" class="question-box"></div>
+
+      <div class="actions">
+        <button id="prevBtn" class="btn" type="button">上一题</button>
+        <button id="nextBtn" class="btn primary" type="button">下一题</button>
+      </div>
+    </section>
+
+    <!-- 03｜结果页 -->
+    <section id="result" class="card hidden">
+      <h2>你的信任起点画像</h2>
+
+      <div class="score-grid">
+        <div class="score">
+          <div class="score-name">能力信号</div>
+          <div class="score-val" id="abilityScore">0</div>
+        </div>
+
+        <div class="score">
+          <div class="score-name">温度信号</div>
+          <div class="score-val" id="warmthScore">0</div>
+        </div>
+
+        <div class="score">
+          <div class="score-name">一致性信号</div>
+          <div class="score-val" id="consistencyScore">0</div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" aria-label="信任分布图">
+        <canvas id="radar" width="420" height="320"></canvas>
+      </div>
+
+      <div class="report">
+        <p class="note">这份输出只描述信号分布与可能性，不做对错判断。</p>
+
+        <h3>画像报告</h3>
+        <div id="summaryText" class="block-text"></div>
+
+        <h3>最值得优先尝试的一项调整</h3>
+        <div id="oneAction" class="block-text"></div>
+
+        <h3>7 天游标行动</h3>
+        <ol id="plan7" class="plan-list"></ol>
+      </div>
+
+      <div class="actions">
+        <button id="restartBtn" class="btn" type="button">重新填写</button>
+        <button id="aiBtn" class="btn" type="button">生成 AI 分析</button>
+        <button id="copyBtn" class="btn primary" type="button">复制结果文本</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-line"></div>
+      <div class="footer-text">TOPGUN · 超鹿学院继续教育 · Day 1 练习页</div>
+    </footer>
+
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
